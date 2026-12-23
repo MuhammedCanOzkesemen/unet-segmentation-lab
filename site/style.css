@@ -1,0 +1,67 @@
+:root {
+  color-scheme: light;
+  --ink: #191919; --muted: #5c5c5c; --line: #dedede; --soft: #f5f6f8; --accent: #1f6fcb;
+  --train: #257de0; --val: #f47230; --ok: #00b894; --fp: #f47230; --fn: #257de0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.55 system-ui, sans-serif; color: var(--ink); background: #fff; }
+header, main { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+header { padding-top: 40px; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; }
+h2 { font-size: 1.4rem; margin: 0 0 16px; }
+h3 { font-size: 1.05rem; margin: 28px 0 8px; }
+header p, .prose { max-width: 72ch; }
+section { padding: 32px 0; border-bottom: 1px solid var(--line); }
+section:last-child { border: 0; }
+a { color: var(--accent); }
+.note { color: var(--muted); font-size: .9rem; margin: 8px 0; max-width: 80ch; }
+.switch { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-top: 8px; }
+.switch label { padding: 10px 18px; cursor: pointer; }
+.switch label + label { border-left: 1px solid var(--line); }
+.switch input, .button input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch label:has(:checked) { background: var(--accent); color: #fff; }
+.switch label:has(:focus-visible), .button:focus-within, .samples button:focus-visible { outline: 3px solid #9cc4f2; outline-offset: 2px; }
+.samples { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; }
+.samples button { padding: 0; border: 2px solid transparent; border-radius: 8px; background: none; cursor: pointer; font: inherit; }
+.samples button[aria-pressed=true] { border-color: var(--accent); }
+.samples img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 6px; }
+.controls { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; margin: 20px 0 8px; }
+.button { position: relative; padding: 10px 18px; border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer; }
+.button.over { outline: 3px dashed var(--accent); outline-offset: 4px; }
+.slider input { display: block; width: 240px; accent-color: var(--accent); }
+.slider output { font-variant-numeric: tabular-nums; font-weight: 600; }
+#status { min-height: 1.55em; margin: 8px 0; }
+#status.error { color: #b3261e; }
+progress { width: 100%; max-width: 420px; accent-color: var(--accent); }
+.panels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.panels.busy { opacity: .45; }
+figure { margin: 0; }
+figcaption { color: var(--muted); font-size: .9rem; margin-top: 4px; }
+.panels canvas { width: 100%; height: auto; display: block; border-radius: 6px; background: var(--soft); }
+.chip { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin: 0 5px 0 10px; }
+.chip.ok { background: var(--ok); } .chip.fp { background: var(--fp); } .chip.fn { background: var(--fn); }
+.stats { display: flex; flex-wrap: wrap; gap: 12px 44px; margin: 16px 0 8px; }
+.stats dt { color: var(--muted); font-size: .9rem; }
+.stats dd { margin: 0; font-size: 1.9rem; line-height: 1.2; font-weight: 600; }
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.chart svg { width: 100%; height: auto; display: block; touch-action: pan-y; }
+.chart text { font-size: 12px; fill: var(--muted); }
+.legend { color: var(--muted); font-size: .9rem; min-height: 1.5em; }
+.legend i { display: inline-block; width: 16px; height: 3px; vertical-align: middle; margin: 0 6px 0 0; }
+.legend span { margin-right: 14px; font-variant-numeric: tabular-nums; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th, td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--muted); font-weight: 500; }
+details { margin: 20px 0; }
+summary { cursor: pointer; color: var(--accent); }
+details .table { max-height: 380px; overflow-y: auto; }
+#results img { max-width: 100%; height: auto; display: block; }
+@media (max-width: 720px) {
+  .samples { grid-template-columns: repeat(4, 1fr); }
+  .panels { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .charts { grid-template-columns: 1fr; }
+  header { padding-top: 24px; }
+  .stats { gap: 10px 28px; }
+}

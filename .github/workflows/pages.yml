@@ -1,0 +1,47 @@
+name: Build, test and deploy site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -q markdown pillow numpy playwright
+      - run: python site/build.py
+      - uses: actions/upload-pages-artifact@v4
+        with: {path: _site}
+      - run: python -m playwright install --with-deps chromium firefox webkit
+      - name: Compare live browser inference with recorded scores
+        run: |
+          python -m http.server 8000 --directory _site >/dev/null 2>&1 &
+          sleep 2
+          python tests/check_site.py http://localhost:8000 chromium firefox webkit
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions: {pages: write, id-token: write}
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+  verify:
+    name: Test the public site
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -q pillow playwright && python -m playwright install --with-deps chromium webkit
+      - run: python tests/check_site.py https://muhammedcanozkesemen.github.io/unet-segmentation-lab/ chromium webkit

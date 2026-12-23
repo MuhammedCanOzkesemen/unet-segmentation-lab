@@ -1,0 +1,28 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  app:
+    name: App environment (no TensorFlow)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -q -r requirements.txt pytest
+      - run: python -m pytest -v
+  full:
+    name: TensorFlow and real datasets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: requirements*.txt}
+      - run: pip install -q -r requirements-train.txt
+      - run: python -c "from pathlib import Path; from unet_lab import data; [data.download(d, Path('data')) for d in ('penn_fudan', 'liver')]"
+      - run: python -m pytest -v tests/test_model.py tests/test_data.py tests/test_metrics.py
+        env: {TF_CPP_MIN_LOG_LEVEL: "2"}
