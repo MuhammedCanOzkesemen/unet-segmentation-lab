@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import re
 import shutil
+import time
 import urllib.request
 import zipfile
 from dataclasses import dataclass
@@ -36,8 +37,15 @@ def download(dataset: str, data_dir: Path) -> Path:
     target.mkdir(parents=True, exist_ok=True)
     archive = Path(data_dir) / f"{dataset}.zip"
     request = urllib.request.Request(DATASETS[dataset]["url"], headers={"User-Agent": "python"})
-    with urllib.request.urlopen(request, timeout=120) as src, open(archive, "wb") as dst:
-        shutil.copyfileobj(src, dst)
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(request, timeout=60) as src, open(archive, "wb") as dst:
+                shutil.copyfileobj(src, dst)
+            break
+        except OSError:  # includes timeouts; the dataset hosts are sometimes slow
+            if attempt == 3:
+                raise
+            time.sleep(5 * (attempt + 1))
     with zipfile.ZipFile(archive) as zf:
         zf.extractall(target)
     archive.unlink()

@@ -5,9 +5,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: pages
-  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,6 +24,7 @@ jobs:
           python tests/check_site.py http://localhost:8000 chromium firefox webkit
   deploy:
     needs: build
+    concurrency: {group: pages, cancel-in-progress: false}
     runs-on: ubuntu-latest
     permissions: {pages: write, id-token: write}
     environment:
@@ -39,6 +37,7 @@ jobs:
     name: Test the public site
     needs: deploy
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
