@@ -1,7 +1,7 @@
 import { SIZE, resizeNearest, score, threshold } from "./imaging.js";
 
 const $ = (id) => document.getElementById(id);
-const site = await (await fetch("data.json")).json();
+const site = await (await fetch("data.json", { cache: "no-cache" })).json();
 const COLOURS = { ok: [0, 184, 148], fp: [244, 114, 48], fn: [37, 125, 224] };
 const MAX_SIDE = 4096; // larger uploads are reduced first (mobile canvas limits)
 const state = { dataset: "penn_fudan", request: 0, current: null };
