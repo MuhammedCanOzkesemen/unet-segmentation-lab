@@ -16,11 +16,13 @@ Scores on held-out test images, threshold 0.5. Dice and IoU are means over image
 |---|---|---|---|---|---|---|
 | **Pedestrian** | **Handout (deployed)** | **0.787** | **0.739** | **0.605** | **0.912** | **0.239** |
 | Pedestrian | Handout + augmentation | 0.758 | 0.773 | 0.645 | 0.915 | 0.196 |
-| **Liver** | **Handout (deployed)** | **0.876** | **0.879** | **0.795** | **0.957** | **0.109** |
+| Liver | Handout | 0.876 | 0.879 | 0.795 | 0.957 | 0.109 |
+| **Liver** | **Handout + augmentation (deployed)** | **0.877** | **0.888** | **0.808** | **0.959** | **0.102** |
 
-The pedestrian model was chosen by **validation** Dice, not test results. For liver, only the handout configuration was
-completed. Predicting only background would
-already score about 0.83 (pedestrian) and 0.81 (liver) pixel accuracy, so Dice and IoU are the numbers to read.
+Each deployed model is the one with the higher **validation** Dice; test scores played no part in the choice. The
+augmented configuration only adds random flips, shifts, zoom and brightness changes to the training images. Predicting
+only background would already score about 0.83 (pedestrian) and 0.81 (liver) pixel accuracy, so Dice and IoU are the
+numbers to read.
 
 | Pedestrian | Liver |
 |---|---|
@@ -67,7 +69,7 @@ Use the Colab notebook (*Runtime > Run all*), or on Linux with Python 3.12:
 
 ```bash
 pip install -r requirements-train.txt
-python -m unet_lab.train --dataset penn_fudan      # add --variant augmented for the second configuration
+python -m unet_lab.train --dataset penn_fudan      # repeat both with --variant augmented
 python -m unet_lab.train --dataset liver
 python -m unet_lab.report                          # metrics, figures, samples, deployable models
 python -m pytest
