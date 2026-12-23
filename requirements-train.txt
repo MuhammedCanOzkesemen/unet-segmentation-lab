@@ -1,0 +1,9 @@
+# Training, evaluation, tests and notebook (Python 3.12, Linux/Colab)
+-r requirements.txt
+tensorflow==2.19.*
+tf2onnx>=1.16.1
+matplotlib>=3.9
+pytest>=8
+nbformat
+nbclient
+ipykernel
