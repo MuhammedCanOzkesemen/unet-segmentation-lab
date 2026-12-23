@@ -13,7 +13,9 @@ Two U-Nets with the handout architecture, trained separately on:
 2. **Annotated Ultrasound Liver Images** (polygon outlines of the liver)
 
 **To run in Colab:** choose *Runtime > Change runtime type > T4 GPU*, then *Runtime > Run all*. No Kaggle account is needed.
-Set `RETRAIN = False` to skip training and analyse the results stored in the repository."""),
+Set `RETRAIN = False` to skip training and analyse the results stored in the repository.
+
+The saved outputs below were produced with `RETRAIN = False`, from the models trained by this same code in GitHub Actions."""),
 M("## 1. Setup"),
 C("""import os, sys, subprocess
 from pathlib import Path
